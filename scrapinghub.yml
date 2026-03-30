@@ -1,0 +1,10 @@
+# Zyte Scrapy Cloud: replace project id after creating a project in the Zyte dashboard.
+# Deploy: shub login && shub deploy <PROJECT_ID>
+#
+# WARNING: Do not deploy until `project` is a real numeric id. A placeholder will fail at deploy time.
+#
+# Pin stack to the version shown in Zyte docs for your account when first deploy succeeds.
+project: REPLACE_WITH_ZYTE_PROJECT_ID
+stack: scrapy:2.11-20241030
+requirements:
+  file: requirements.txt
