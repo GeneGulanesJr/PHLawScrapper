@@ -1,4 +1,5 @@
 Scrapy>=2.11,<2.13
+scrapy-zyte-api>=0.30,<0.34
 w3lib>=2.1.0
 itemadapter>=0.8.0
 pypdf>=4.0.0

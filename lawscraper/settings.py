@@ -4,6 +4,13 @@ import os
 
 from lawscraper.paths import exports_dir
 
+# Local: set ZYTE_API_KEY in the environment to use Zyte API (e.g. browserHtml for OG).
+# Scrapy Cloud: Zyte API credentials are preconfigured per job; every job has SHUB_JOBKEY,
+# so we enable scrapy-zyte-api handlers on cloud even when this env var is empty here.
+ZYTE_API_KEY = os.environ.get("ZYTE_API_KEY", "").strip()
+_SCRAPY_CLOUD_JOB = bool(os.environ.get("SHUB_JOBKEY"))
+_USE_ZYTE_API_HANDLERS = bool(ZYTE_API_KEY) or _SCRAPY_CLOUD_JOB
+
 BOT_NAME = "lawscraper"
 SPIDER_MODULES = ["lawscraper.spiders"]
 NEWSPIDER_MODULE = "lawscraper.spiders"
@@ -56,6 +63,31 @@ EXTENSIONS = {
 SPIDER_MIDDLEWARES = {
     "lawscraper.middlewares.LawscraperSpiderMiddleware": 543,
 }
+
+if _USE_ZYTE_API_HANDLERS:
+    ZYTE_API_FALLBACK_HTTP_HANDLER = (
+        "scrapy.core.downloader.handlers.http.HTTPDownloadHandler"
+    )
+    ZYTE_API_FALLBACK_HTTPS_HANDLER = (
+        "scrapy.core.downloader.handlers.http.HTTPDownloadHandler"
+    )
+    DOWNLOAD_HANDLERS = {
+        "http": "scrapy_zyte_api.handler.ScrapyZyteAPIHTTPDownloadHandler",
+        "https": "scrapy_zyte_api.handler.ScrapyZyteAPIHTTPSDownloadHandler",
+    }
+    DOWNLOADER_MIDDLEWARES = {
+        "lawscraper.middlewares.OfficialGazetteZyteBrowserMiddleware": 549,
+        "scrapy_zyte_api.ScrapyZyteAPIDownloaderMiddleware": 633,
+    }
+    SPIDER_MIDDLEWARES = {
+        "scrapy_zyte_api.ScrapyZyteAPISpiderMiddleware": 100,
+        **SPIDER_MIDDLEWARES,
+        "scrapy_zyte_api.ScrapyZyteAPIRefererSpiderMiddleware": 1000,
+    }
+    REQUEST_FINGERPRINTER_CLASS = (
+        "scrapy_zyte_api.ScrapyZyteAPIRequestFingerprinter"
+    )
+    ZYTE_API_TRANSPARENT_MODE = False
 
 ITEM_PIPELINES = {
     "lawscraper.pipelines.TimestampPipeline": 100,

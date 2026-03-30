@@ -21,6 +21,7 @@ class OfficialGazetteConstitutionSpider(scrapy.Spider):
     ]
 
     custom_settings = {
+        **og_utils.OFFICIAL_GAZETTE_CLIENT_SETTINGS,
         "DOWNLOAD_DELAY": 1.5,
         "AUTOTHROTTLE_TARGET_CONCURRENCY": 0.5,
         "CLOSESPIDER_ITEMCOUNT": 2000,

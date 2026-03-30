@@ -19,6 +19,7 @@ class OfficialGazetteLawsSpider(scrapy.Spider):
     start_urls = ["https://www.officialgazette.gov.ph/laws/"]
 
     custom_settings = {
+        **og_utils.OFFICIAL_GAZETTE_CLIENT_SETTINGS,
         "DOWNLOAD_DELAY": 1.5,
         "AUTOTHROTTLE_TARGET_CONCURRENCY": 0.5,
         "CLOSESPIDER_ITEMCOUNT": 5000,

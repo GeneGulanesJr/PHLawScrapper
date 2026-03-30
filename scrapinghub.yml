@@ -1,6 +1,11 @@
 # Zyte Scrapy Cloud: replace project id after creating a project in the Zyte dashboard.
 # Deploy: shub login && shub deploy <PROJECT_ID>
 #
+# Official Gazette / Cloudflare: scrapy-zyte-api uses browserHtml for officialgazette.gov.ph
+# when Zyte API download handlers are active. On Scrapy Cloud, Zyte API auth is preconfigured
+# for jobs (no separate UI field to paste a key); code enables handlers when SHUB_JOBKEY is set.
+# For local runs, set ZYTE_API_KEY in the environment if you want the same browser path.
+#
 # WARNING: Do not deploy until `project` is a real numeric id. A placeholder will fail at deploy time.
 #
 # Pin stack to a tag that exists on Docker Hub (see scrapinghub/scrapinghub-stack-scrapy/tags).

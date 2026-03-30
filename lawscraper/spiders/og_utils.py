@@ -3,11 +3,36 @@
 from __future__ import annotations
 
 import re
+from typing import Any
 from urllib.parse import urlparse
 
 from scrapy.http import Response
 
 from lawscraper.utils.text import clean_document_text, html_to_text
+
+# Cloudflare on officialgazette.gov.ph often returns 403 for datacenter IPs and for
+# robots.txt. Disable robots.txt for OG spiders and use a plain browser UA (no
+# custom bot suffix). Pair with Zyte API browserHtml when ZYTE_API_KEY is set.
+OFFICIAL_GAZETTE_CLIENT_SETTINGS: dict[str, Any] = {
+    "ROBOTSTXT_OBEY": False,
+    "USER_AGENT": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "DEFAULT_REQUEST_HEADERS": {
+        "Accept": (
+            "text/html,application/xhtml+xml,application/xml;q=0.9,"
+            "image/avif,image/webp,*/*;q=0.8"
+        ),
+        "Accept-Language": "en-US,en;q=0.9,fil;q=0.8",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "none",
+        "Sec-Fetch-User": "?1",
+        "Upgrade-Insecure-Requests": "1",
+    },
+}
 
 
 def is_official_gazette_url(url: str) -> bool:
