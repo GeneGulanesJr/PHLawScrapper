@@ -36,3 +36,7 @@ Thumbs.db
 
 # Local tooling
 *.sqlite3
+scrapinghub.yml
+.cursor/hooks/state/continual-learning.json
+scrapinghub.yml
+

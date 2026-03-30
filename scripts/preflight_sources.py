@@ -31,6 +31,12 @@ SEEDS = [
     },
     {"id": "official_gazette_laws", "url": "https://www.officialgazette.gov.ph/laws/"},
     {"id": "lawphil_repacts", "url": "https://lawphil.net/statutes/repacts/"},
+    {"id": "lawphil_consti", "url": "https://lawphil.net/consti/constitu.html"},
+    {"id": "lawphil_judjuris", "url": "https://lawphil.net/judjuris/judjuris.html"},
+    {
+        "id": "sc_elibrary_republic_acts",
+        "url": "https://elibrary.judiciary.gov.ph/republic_acts",
+    },
     {"id": "chanrobles_otherlaws", "url": "https://chanrobles.com/otherlaws.htm"},
     {"id": "chanrobles_laws_ra", "url": "https://laws.chanrobles.com/republicacts"},
     {"id": "ecodal_downloads", "url": "https://sites.google.com/view/e-codal/home/downloads"},

@@ -3,8 +3,9 @@
 #
 # WARNING: Do not deploy until `project` is a real numeric id. A placeholder will fail at deploy time.
 #
-# Pin stack to the version shown in Zyte docs for your account when first deploy succeeds.
-project: REPLACE_WITH_ZYTE_PROJECT_ID
-stack: scrapy:2.11-20241030
+# Pin stack to a tag that exists on Docker Hub (see scrapinghub/scrapinghub-stack-scrapy/tags).
+# 2.11-20241030 was never published; 2.11-20241022 is the nearest 2.11 image.
+project: 855143
+stack: scrapy:2.11-20241022
 requirements:
   file: requirements.txt

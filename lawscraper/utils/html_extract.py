@@ -20,6 +20,21 @@ def lawphil_main_html(response: Response) -> str:
     return response.css("body").get() or ""
 
 
+def elibrary_showdocs_html(response: Response) -> str:
+    selectors = (
+        "div.single_content",
+        "div#single_content",
+        "article",
+        "main",
+        "div.content",
+    )
+    for sel in selectors:
+        frag = response.css(sel).get()
+        if frag and len(frag) > 200:
+            return frag
+    return response.css("body").get() or ""
+
+
 def chanrobles_main_html(response: Response) -> str:
     selectors = (
         "td.text",

@@ -5,7 +5,11 @@ from __future__ import annotations
 from scrapy.http import HtmlResponse
 
 from lawscraper.spiders import og_utils
-from lawscraper.utils.html_extract import chanrobles_main_html, lawphil_main_html
+from lawscraper.utils.html_extract import (
+    chanrobles_main_html,
+    elibrary_showdocs_html,
+    lawphil_main_html,
+)
 
 
 def _response(url: str, body: bytes) -> HtmlResponse:
@@ -42,6 +46,21 @@ def test_lawphil_main_html_falls_back_to_body_when_blocks_are_short():
     r = _response("https://lawphil.net/statutes/repacts/", body)
     html = lawphil_main_html(r)
     assert len(html) > 100
+
+
+def test_elibrary_showdocs_html_prefers_single_content():
+    filler = "e" * 220
+    body = (
+        f"<html><body><nav>nav</nav><div class='single_content'><p>{filler}</p>"
+        f"<p>RA full text</p></div></body></html>"
+    ).encode()
+    r = _response(
+        "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/123",
+        body,
+    )
+    html = elibrary_showdocs_html(r)
+    assert "RA full text" in html
+    assert "nav" not in html
 
 
 def test_chanrobles_main_html_prefers_td_text_then_body_fallback():
