@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-03-30: Continual learning — refreshed `continual-learning-index.json` (parent agent transcripts only, current mtimes; dropped subagent path) and extended `AGENTS.md` Learned Workspace Facts with primary Philippine law corpus pillars from user-stated crawl intent.
 - 2026-03-30: New spiders — `lawphil_consti` (LawPhil `/consti/` constitution mirror), `lawphil_judjuris` (LawPhil `/judjuris/` decision pages), and `sc_elibrary` (SC E-Library Republic Acts via `fetch_ra` DataTables API plus `thebookshelf/showdocs` HTML). Added `elibrary_showdocs_html` in `lawscraper.utils.html_extract`, preflight seeds for the new sources, and tests for spider imports and e-Library HTML extraction.
 - 2026-03-30: Zyte Scrapy Cloud — `scrapinghub.yml` stack pin changed from `scrapy:2.11-20241030` (unpublished image / manifest unknown) to `scrapy:2.11-20241022` so `shub deploy` can pull a valid stack matching Scrapy 2.11–2.12 in `requirements.txt`.
 - 2026-03-30: Initial Scrapy project `lawscraper` with JSONL exports (`schema_version`), spiders for Official Gazette (constitution + laws), LawPhil REPACTS, ChanRobles (legal-first seeds), PCW/eCodal PDFs with optional `pypdf` extraction, pipelines (timestamp, validation, dedupe), preflight script, `scrapinghub.yml`, `.gitignore`, `requirements.txt`, and tests.
